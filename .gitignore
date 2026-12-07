@@ -1,0 +1,11 @@
+# Données brutes lourdes
+2_Donnees/brutes/*.csv
+2_Donnees/brutes/*.zip
+
+# Dossiers système, éditeur et extensions
+.github/
+.vscode/
+__MACOSX/
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/

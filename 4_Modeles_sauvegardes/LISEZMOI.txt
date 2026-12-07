@@ -1,0 +1,1 @@
+Modèles entraînés, paramètres retenus, seuil de décision choisi.
