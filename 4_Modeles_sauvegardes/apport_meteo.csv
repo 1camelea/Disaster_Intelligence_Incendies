@@ -1,0 +1,4 @@
+cible,PR-AUC avec météo,PR-AUC sans météo,gain de la météo
+y1,0.714,0.701,0.013
+y3,0.403,0.404,-0.001
+y5,0.342,0.31,0.032
