@@ -2,17 +2,17 @@
 0.1,Cadrage,"Réunion de cadrage : zones (provinces), période, définition de la cible",Les deux,2,J1,Terminé,2,"Période fixée : 2012-2025 ; maille : province x mois"
 0.2,Cadrage,Questions à l'enseignant et validation du sujet,Camelea,1,J1,Terminé,1,"Sujet validé (prédiction du risque d'incendie au Maroc)"
 1.1,Données,"Télécharger les détections FIRMS du Maroc, nettoyer (colonnes, niveau de confiance, doublons)",Camelea,4,J2 J3,Terminé,,
-1.2,Données,"Récupérer la météo (température, précipitations, vent, humidité si disponible) par province",Ihssane,4,J1 J2,Terminé,,"Résultats poussés ; notebook 02_meteo_ihssane vide sur GitHub, code à pousser"
+1.2,Données,"Récupérer la météo (température, précipitations, vent, humidité si disponible) par province",Ihssane,4,J1 J2,Terminé,,"Notebook 02_meteo_ihssane"
 1.3,Données,Rattacher chaque détection à sa province (fond de carte),Camelea,3,J3 J4,Terminé,,
 2.1,Préparation,Construire la variable cible par province et par mois,Camelea,2,J4,Terminé,,
-2.2,Préparation,"Fusionner météo et détections, créer les variables (cumuls, décalages)",Ihssane,4,J3 J4,Terminé,,"Résultats poussés ; notebook 03_fusion_variables vide sur GitHub, code à pousser"
+2.2,Préparation,"Fusionner météo et détections, créer les variables (cumuls, décalages)",Ihssane,4,J3 J4,Terminé,,"Notebook 03_fusion_variables"
 2.3,Préparation,"Analyse exploratoire : saisonnalité, corrélations, valeurs manquantes",Les deux,2,J5,À faire,,"04_exploration est un modèle vide ; exploration à faire ou à retrouver dans le notebook 01"
 3.1,Modélisation,Modèles de base : fréquence historique et régression logistique,Ihssane,2,J5 J6,Terminé,,"Code dans 01_FIRMS_nettoyage"
-3.2,Modélisation,Forêt aléatoire et boosting (un tour de réglage),Ihssane,5,J6 J7,Terminé,,"Résultats poussés ; notebook 04_modeles vide sur GitHub, code à pousser"
+3.2,Modélisation,Forêt aléatoire et boosting (un tour de réglage),Ihssane,5,J6 J7,Terminé,,"Notebook 04_modeles"
 3.3,Modélisation,"Cadre d'évaluation : découpage temporel, métriques, seuil, déséquilibre",Camelea,4,J5 J6,En cours,,"Code d'évaluation dans 01_FIRMS_nettoyage ; 05_modeles_evaluation à compléter"
 3.4,Modélisation,"Comparaison des modèles, importance des variables, analyse des erreurs",Camelea,3,J8,Terminé,,"Tableau complet : comparaison_detail_complet.csv"
 4.1,Restitution,Carte de risque par province et par mois (statique),Camelea,3,J7,Terminé,,
-4.2,Restitution,"Dépôt GitHub : structure, README, reproductibilité",Ihssane,2,J4,En cours,,"README fait ; reste requirements.txt et vérification de la reproductibilité"
+4.2,Restitution,"Dépôt GitHub : structure, README, reproductibilité",Ihssane,2,J4,En cours,,"README et requirements.txt en cours de commit ; reste la vérification de la reproductibilité"
 4.3a,Restitution,"Rapport : données, évaluation, résultats",Camelea,4,J9 J10,À faire,,
 4.3b,Restitution,"Rapport : contexte, méthodes, modèles",Ihssane,4,J8 J9,À faire,,
 4.4,Restitution,Présentation orale (préparation et répétition),Les deux,3,J9 J10,À faire,,
