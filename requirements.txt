@@ -1,6 +1,1 @@
-pandas
-geopandas
-shapely
-scikit-learn
-matplotlib
-jupyter
+matplotlib==3.11.2
