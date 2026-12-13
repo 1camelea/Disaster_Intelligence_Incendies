@@ -12,7 +12,7 @@
 3.3,Modélisation,"Cadre d'évaluation : découpage temporel, métriques, seuil, déséquilibre",Camelea,4,J5 J6,En cours,,"Code d'évaluation dans 01_FIRMS_nettoyage ; 05_modeles_evaluation à compléter"
 3.4,Modélisation,"Comparaison des modèles, importance des variables, analyse des erreurs",Camelea,3,J8,Terminé,,"Tableau complet : comparaison_detail_complet.csv"
 4.1,Restitution,Carte de risque par province et par mois (statique),Camelea,3,J7,Terminé,,
-4.2,Restitution,"Dépôt GitHub : structure, README, reproductibilité",Ihssane,2,J4,En cours,,"README et requirements.txt en cours de commit ; reste la vérification de la reproductibilité"
+4.2,Restitution,"Dépôt GitHub : structure, README, reproductibilité",Ihssane,2,J4,Terminé,,"README et requirements.txt poussés ; notebooks 06 à 08 testés depuis un clone propre"
 4.3a,Restitution,"Rapport : données, évaluation, résultats",Camelea,4,J9 J10,À faire,,
 4.3b,Restitution,"Rapport : contexte, méthodes, modèles",Ihssane,4,J8 J9,À faire,,
 4.4,Restitution,Présentation orale (préparation et répétition),Les deux,3,J9 J10,À faire,,
