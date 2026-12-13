@@ -1,7 +1,7 @@
 ﻿ID,Phase,Tâche,Responsable,Durée prévue (h),Jour(s) prévu(s),Statut,Heures réelles,Notes
-0.1,Cadrage,"Réunion de cadrage : zones (provinces), période, définition de la cible",Les deux,2,J1,À faire,,
-0.2,Cadrage,Questions à l'enseignant et validation du sujet,Camelea,1,J1,À faire,,
-1.1,Données,"Télécharger les détections FIRMS du Maroc, nettoyer (colonnes, niveau de confiance, doublons)",Camelea,4,J2 J3,À faire,,
+0.1,Cadrage,"Réunion de cadrage : zones (provinces), période, définition de la cible",Les deux,2,J1,Terminé,2,"Période fixée : 2012-2025 ; maille : province x mois"
+0.2,Cadrage,Questions à l'enseignant et validation du sujet,Camelea,1,J1,Terminé,1,"Sujet validé (prédiction du risque d'incendie au Maroc)"
+1.1,Données,"Télécharger les détections FIRMS du Maroc, nettoyer (colonnes, niveau de confia
 1.2,Données,"Récupérer la météo (température, précipitations, vent, humidité si disponible) par province",Ihssane,4,J1 J2,À faire,,
 1.3,Données,Rattacher chaque détection à sa province (fond de carte),Camelea,3,J3 J4,À faire,,
 2.1,Préparation,Construire la variable cible par province et par mois,Camelea,2,J4,À faire,,
