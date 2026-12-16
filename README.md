@@ -1,74 +1,107 @@
 # DISASTER INTELLIGENCE : risque de détection de feux de forêt au Maroc
 
-Module : Intelligence artificielle et machine learning, Master MSD, FST Settat
-Équipe : Camelea et Ihssane
+**Module :** Intelligence artificielle et machine learning — Master MSD, FST Settat  
+**Équipe :** Camelea et Ihssane  
+**🌐 Interface interactive en ligne :** [Accéder au tableau de bord](https://github.io)
+
+---
 
 ## OBJECTIF
-Estimer, pour chaque province et chaque mois, le risque de détection de feux à partir de la météo (NASA FIRMS + Open-Meteo/ERA5), comparer plusieurs modèles avec une évaluation rigoureuse et présenter une carte de risque. Il s'agit d'une estimation de risque, pas d'une prévision de la date ou du lieu d'un incendie.
 
-## RÉSULTATS PRINCIPAUX (test 2024-2025, PR-AUC)
+Estimer, pour chaque province et chaque mois, le risque de détection de feux à partir des données météorologiques (NASA FIRMS + Open-Meteo/ERA5), comparer plusieurs approches de modélisation avec une évaluation rigoureuse et proposer une carte interactive. Il s'agit d'une estimation de risque, et non d'une prévision de la date ou du lieu exact d'un incendie.
 
-| Cible | Hasard | Fréquence par province | Régression logistique | Forêt aléatoire | Boosting |
-|---|---|---|---|---|---|
-| y1 (au moins 1 détection) | 0,484 | 0,698 | 0,701 | 0,685 | 0,714 |
-| y3 (au moins 3) | 0,158 | 0,408 | 0,429 | 0,384 | 0,403 |
-| y5 (au moins 5) | 0,065 | 0,295 | 0,343 | 0,294 | 0,342 |
+---
 
-- Le boosting a la meilleure PR-AUC sur y1, mais l'écart avec la régression logistique (province + mois, sans météo) n'est que de 0,013.
-- Au seuil choisi sur 2023, le boosting ne dépasse les références en F1 sur aucune cible.
-- Savoir où et quand explique l'essentiel du risque ; la météo du mois ajoute peu.
-- Détail (précision, rappel, F1) : `5_Cartes_et_figures/comparaison_detail_complet.csv`.
+## RÉSULTATS PRINCIPAUX (test 2024–2025, PR-AUC)
+
+* **Cible y1 (≥ 1 détection) :** Hasard `0,484` | Fréquence par province `0,698` | Régression logistique `0,701` | Forêt aléatoire `0,685` | **Boosting `0,714`**
+* **Cible y3 (≥ 3 détections) :** Hasard `0,158` | Fréquence par province `0,408` | **Régression logistique `0,429`** | Forêt aléatoire `0,384` | Boosting `0,403`
+* **Cible y5 (≥ 5 détections) :** Hasard `0,065` | Fréquence par province `0,295` | **Régression logistique `0,343`** | Forêt aléatoire `0,294` | Boosting `0,342`
+
+**Synthèse :**
+* Le Boosting obtient la meilleure PR-AUC sur `y1`, mais l'écart avec la régression logistique (localisation et mois uniquement) n'est que de `0,013`.
+* Au seuil fixé sur 2023, le Boosting ne dépasse pas les modèles de référence en score F1 sur l'ensemble des cibles.
+* La localisation et la saisonnalité expliquent l'essentiel du risque ; la météo mensuelle n'apporte qu'un gain marginal.
+* Détails complets (précision, rappel, F1) disponibles dans `5_Cartes_et_figures/comparaison_detail_complet.csv`.
+
+---
 
 ## STRUCTURE DU DOSSIER
-- 0_Cadrage : Cahier des charges (PDF) et décisions de départ
-- 1_Bibliographie : Documentation FIRMS, sources météo, articles utiles
-- 2_Donnees : brutes/ (jamais modifiées, non versionnées), meteo/, nettoyees/ (résultats de nos scripts), fond_de_carte/
-- 3_Notebooks : Un notebook par étape, à exécuter dans l'ordre ci-dessous
-- 4_Modeles_sauvegardes : Métriques, paramètres retenus et prédictions
-- 5_Cartes_et_figures : Cartes, graphiques et tableaux pour le rapport et la présentation
-- 6_Rapport : Rapport et présentation
-- 7_Comptes_rendus : Point rapide quotidien (modèle fourni)
-- Suivi_avancement.csv : Tâches, responsables, durées prévues, statut
+
+* `0_Cadrage/` : Cahier des charges (PDF) et décisions initiales.
+* `1_Bibliographie/` : Documentation FIRMS, références météo et articles scientifiques.
+* `2_Donnees/` : `brutes/` (non modifiées, exclues de Git), `meteo/`, `nettoyees/` (sorties des scripts) et `fond_de_carte/`.
+* `3_Notebooks/` : Notebooks d'analyse et de modélisation à exécuter dans l'ordre.
+* `4_Modeles_sauvegardes/` : Métriques, hyperparamètres retenus et prédictions.
+* `5_Cartes_et_figures/` : Cartes, graphiques et tableaux destinés au rapport et à la soutenance.
+* `6_Rapport/` : Rapport final et support de présentation.
+* `7_Comptes_rendus/` : Suivi quotidien de l'avancement.
+* `8_Interface/` : Script de génération (`build_interface.py`) et page HTML autonome de l'interface.
+* `index.html` : Page d'accueil déployée sur GitHub Pages.
+* `Suivi_avancement.csv` : Suivi des tâches, responsables, durées et statuts.
+
+---
 
 ## ORDRE D'EXÉCUTION DES NOTEBOOKS
-1. 01_FIRMS_nettoyage : nettoyage FIRMS, rattachement aux provinces, cible, modèles de référence (Camelea)
-2. 02_meteo_ihssane : météo journalière par province, agrégation mensuelle (Ihssane)
-3. 03_fusion_variables : fusion météo et cible, variables explicatives (Ihssane)
-4. 04_modeles : forêt aléatoire, boosting, seuil, prédictions 2023-2025 (Ihssane)
-5. 05_modeles_evaluation : cadre d'évaluation et résultats (Camelea)
-6. 06_carte_risque : carte de risque par province et par mois, courbe saisonnière (Camelea)
-7. 07_analyse_erreurs : fausses alertes et feux manqués (Camelea)
-8. 08_comparaison_modeles : tableau de comparaison final (Camelea)
 
-Les notebooks 02_meteo_collecte, 03_cible_fusion_variables et 04_exploration sont des modèles de départ non utilisés.
+1. `01_FIRMS_nettoyage` : Nettoyage FIRMS, jointure spatiale par province, création des cibles et baselines *(Camelea)*.
+2. `02_meteo_ihssane` : Collecte météo journalière par province et agrégation mensuelle *(Ihssane)*.
+3. `03_fusion_variables` : Fusion météo/cible et ingénierie des variables explicatives *(Ihssane)*.
+4. `04_modeles` : Entraînement (forêt aléatoire, boosting), choix du seuil et prédictions 2023–2025 *(Ihssane)*.
+5. `05_modeles_evaluation` : Protocole d'évaluation et analyse des performances *(Camelea)*.
+6. `06_carte_risque` : Cartographie des risques par province/mois et profils saisonniers *(Camelea)*.
+7. `07_analyse_erreurs` : Étude des fausses alertes et des événements manqués *(Camelea)*.
+8. `08_comparaison_modeles` : Synthèse comparative finale *(Camelea)*.
 
-## INSTALLATION
-    conda create -n feu_maroc python=3.11
-    conda activate feu_maroc
-    pip install -r requirements.txt
+*(Note : les notebooks `02_meteo_collecte`, `03_cible_fusion_variables` et `04_exploration` correspondent à des pistes exploratoires non retenues dans le pipeline final).*
+
+---
+
+## INSTALLATION ET GÉNÉRATION DE L'INTERFACE
+
+```bash
+conda create -n feu_maroc python=3.11
+conda activate feu_maroc
+pip install -r requirements.txt
+
+# Régénérer l'interface interactive :
+python 8_Interface/build_interface.py
+cp 8_Interface/index.html index.html
+```
+
+---
 
 ## DONNÉES ET SOURCES
-- NASA FIRMS : détections de points chauds. Archive à télécharger sur https://firms.modaps.eosdis.nasa.gov/download/ (compte Earthdata), à placer dans 2_Donnees/brutes/ (fichier non versionné car lourd).
-- Open-Meteo, API historique (réanalyse ERA5) : météo au centroïde de chaque province, novembre 2011 à décembre 2025.
-- Fond de carte : limites administratives de niveau 2 du Maroc. Source : à compléter.
+
+* **NASA FIRMS :** Détections de points chauds satellitaires (à télécharger avec un compte Earthdata sur le portail [NASA FIRMS Download](https://firms.modaps.eosdis.nasa.gov/download/) et à placer dans `2_Donnees/brutes/`).
+* **Open-Meteo (réanalyse ERA5) :** Historique météorologique au centroïde de chaque province (novembre 2011 à décembre 2025).
+* **Fond de carte :** Découpage administratif de niveau 2 du Maroc (69 provinces).
+
+---
 
 ## MÉTHODE EN BREF
-- Une ligne par province et par mois (69 provinces, février 2012 à décembre 2025).
-- Cible y1 : au moins une détection FIRMS (après filtrage) dans la province pendant le mois. y3 et y5 : au moins 3 et 5 détections.
-- 13 variables : météo du mois, précipitations décalées, anomalie de température, saison, latitude et longitude.
-- Découpage temporel strict : entraînement jusqu'en 2022, validation en 2023, test en 2024-2025.
-- Métriques pour événements rares : PR-AUC, rappel, précision, F1. Seuil choisi sur 2023 (F1 maximal), appliqué tel quel au test.
+
+* **Granularité :** Une observation par province et par mois (69 provinces, février 2012 à décembre 2025).
+* **Cibles :** `y1` (≥ 1 détection), `y3` (≥ 3 détections) et `y5` (≥ 5 détections) après filtrage.
+* **Variables (13) :** Météo mensuelle, cumuls de précipitations décalés, anomalie thermique, saison, latitude et longitude.
+* **Validation temporelle :** Entraînement jusqu'en 2022, validation en 2023, test final sur 2024–2025.
+* **Métriques :** PR-AUC, rappel, précision et score F1 (seuil calibré sur 2023 par maximisation du F1).
+
+---
 
 ## LIMITES
-- Un seul entraînement par modèle et 24 mois de test : écarts indicatifs.
-- Une détection satellite est un point chaud, pas forcément un feu de forêt confirmé.
-- ERA5 est une réanalyse ; la météo est prise au centroïde de la province.
-- Le filtre des sources industrielles utilise toute la période, test compris : fuite légère.
-- Estimation à partir de la météo observée, pas une prévision.
+
+* Évaluation basée sur un unique entraînement et 24 mois de test : les écarts restent indicatifs.
+* Une détection thermique satellite ne correspond pas systématiquement à un incendie de forêt confirmé.
+* La réanalyse ERA5 est extraite uniquement au centroïde géographique de chaque province.
+* Le filtrage des sources industrielles porte sur l'ensemble de la série historique (légère fuite de données).
+* Le modèle évalue un risque conditionnel à la météo observée et ne constitue pas un outil de prévision opérationnelle.
+
+---
 
 ## RÈGLES DE TRAVAIL
-- Données brutes : on ne les modifie jamais. Tout nettoyage se fait par un notebook, et le résultat va dans 2_Donnees/nettoyees.
-- Ne pas écraser le travail de l'autre : si on modifie un notebook de l'autre, on en fait d'abord une copie.
-- Mettre à jour Suivi_avancement.csv à la fin de chaque session (statut et heures réelles).
-- Point de 10 minutes chaque jour, noté dans 7_Comptes_rendus.
-- Citer les sources des données (NASA FIRMS, source météo, fond de carte) dans le rapport.
+
+* **Intégrité des données :** Ne jamais modifier `2_Donnees/brutes/` ; exporter tous les traitements dans `2_Donnees/nettoyees/`.
+* **Collaboration Git :** Toujours dupliquer le notebook d'un binôme avant d'y apporter des modifications.
+* **Suivi :** Actualiser `Suivi_avancement.csv` et rédiger un point court dans `7_Comptes_rendus/` à chaque séance.
+* **Citations :** Mentionner systématiquement les sources (FIRMS, ERA5, limites administratives) dans le rapport.
