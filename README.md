@@ -2,7 +2,7 @@
 
 **Module :** Intelligence artificielle et machine learning — Master MSD, FST Settat  
 **Équipe :** Camelea et Ihssane  
-**🌐 Interface interactive en ligne :** [Accéder au tableau de bord](https://github.io)
+**🌐 Interface interactive en ligne :** [Accéder au tableau de bord](https://1camelea.github.io/Disaster_Intelligence_Incendies/)
 
 ---
 
